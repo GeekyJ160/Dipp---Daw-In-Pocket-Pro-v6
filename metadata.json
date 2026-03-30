@@ -1,0 +1,7 @@
+{
+  "name": "DIPP PRO — DAW In Pocket Pro",
+  "description": "A professional AI-powered Digital Audio Workstation for music production, vocal mastering, and AI-assisted songwriting.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

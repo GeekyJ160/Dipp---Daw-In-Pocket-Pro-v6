@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-neon-green: #22c55e;
+  --color-neon-cyan: #00cccc;
+  --color-neon-magenta: #ff00ff;
+  --color-neon-orange: #ff9933;
+  --color-neon-red: #ef4444;
+  --color-surface: #1a1b26;
+  --color-surface-dark: #080B12;
+  --color-surface-light: #1a1625;
+  --color-panel: #0f131f;
+  --color-card: #1e192c;
+  --color-border-custom: #2d2640;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-surface-dark text-white antialiased selection:bg-neon-orange/30 overflow-hidden h-screen;
+    user-select: none;
+  }
+}
+
+.glass {
+  @apply bg-glass backdrop-blur-xl border border-glass-border;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom range input styling */
+input[type=range] {
+  @apply appearance-none h-[3px] bg-border-custom rounded-full w-full;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  @apply appearance-none w-[13px] h-[13px] rounded-full bg-white cursor-pointer shadow-[0_0_5px_#ff9933];
+}
+
+.fm-knob {
+  @apply w-[18px] h-[18px] rounded-full bg-[#1e1e2e] border border-[#444] relative shrink-0;
+}
+
+.fm-knob .needle {
+  @apply absolute top-1/2 left-1/2 w-[1.5px] h-[7px] rounded-full origin-bottom -translate-x-1/2 -translate-y-full;
+}
+
+.fm-meter {
+  @apply w-[5px] h-full bg-[#111] rounded-sm overflow-hidden flex flex-col justify-end border border-[#333] flex-1;
+}
+
+.magic-glow {
+  box-shadow: -10px 0 25px -5px rgba(255,153,51,.7), 10px 0 25px -5px rgba(0,204,204,.7);
+}
+
+.magic-glow-active {
+  box-shadow: -15px 0 35px -5px rgba(255,153,51,.9), 15px 0 35px -5px rgba(0,204,204,.9);
+}
+
+/* Pro Panel specific styles */
+.pro-tab.on {
+  @apply bg-neon-orange/20 text-neon-orange border border-neon-orange/30;
+}
+
+.pro-section {
+  @apply bg-surface-light border border-border-custom rounded-xl p-3.5 mb-3;
+}
+
+.device-item {
+  @apply bg-[#14101d] border border-border-custom rounded-lg p-2 px-3 mb-1.5 flex items-center gap-2.5 cursor-pointer transition-all;
+}
+
+.device-item:hover {
+  @apply border-neon-cyan;
+}
+
+.device-item.selected {
+  @apply border-neon-cyan bg-neon-cyan/10;
+}
+
+.fx-slot {
+  @apply bg-[#14101d] border border-border-custom rounded-xl p-2.5 px-3 mb-2;
+}
+
+.vst-slot {
+  @apply bg-[#14101d] border-2 border-dashed border-border-custom rounded-xl p-4 mb-2 flex items-center justify-center cursor-pointer transition-all min-h-[60px];
+}
+
+.vst-slot:hover {
+  @apply border-neon-orange bg-neon-orange/5;
+}
+
+.vst-slot.loaded {
+  @apply border-solid border-neon-magenta bg-neon-magenta/5;
+}
+
+.rec-meter {
+  @apply h-3 bg-[#0a0a0a] rounded-full overflow-hidden border border-border-custom mb-1;
+}
+
+.rec-meter-fill {
+  @apply h-full bg-gradient-to-r from-neon-green via-neon-orange to-neon-red rounded-full transition-all duration-75;
+}
+
+@keyframes meterPulse {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.8); opacity: 0.8; }
+}
+
+@keyframes recPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,.4); }
+  50% { box-shadow: 0 0 0 4px rgba(239,68,68,.1); }
+}
+
+.recording-pulse {
+  animation: recPulse 1s infinite;
+}
+
+@keyframes waveShift {
+  from { transform: scaleX(.97) scaleY(.85); }
+  to { transform: scaleX(1.02) scaleY(1.1); }
+}
